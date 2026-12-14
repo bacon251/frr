@@ -2575,7 +2575,7 @@ Configuring Peers
 
    These attributes: ORIGIN AS_PATH NEXT_HOP MULTI_EXIT_DISC MP_REACH_NLRI
    MP_UNREACH_NLRI EXT_COMMUNITIES and OTC cannot be dropped. Additionally if the
-   peer is ebgp then LOCAL_PREF ORIGINATOR_ID and CLUSTER_LIST cannot be dropped.
+   peer is not eBGP then LOCAL_PREF ORIGINATOR_ID and CLUSTER_LIST cannot be dropped.
    OTC is rejected because :rfc:`9234` does not allow the operator to alter the
    route leak prevention procedures.
 
@@ -2584,9 +2584,9 @@ Configuring Peers
    Received BGP UPDATES that contain specified path attributes are treat-as-withdraw. If
    there is an existing prefix in the BGP routing table, it will be removed.  These
    attributes: ORIGIN AS_PATH NEXT_HOP MULTI_EXIT_DISC MP_REACH_NLRI MP_UNREACH_NLRI
-   EXT_COMMUNITIES and OTC cannot be ignored.  Additionally if the peer is ebgp then
-   LOCAL_PREF ORIGINATOR_ID and CLUSTER_LIST cannot be ignored.  If you choose
-   any of these then the whole command will be ignored.
+   EXT_COMMUNITIES and OTC cannot be ignored.  Additionally if the peer is not eBGP then
+   LOCAL_PREF ORIGINATOR_ID and CLUSTER_LIST cannot be ignored.  Any disallowed
+   attribute specified in the list will be ignored.
 
 .. clicmd:: neighbor <A.B.C.D|X:X::X:X|WORD> graceful-shutdown
 
